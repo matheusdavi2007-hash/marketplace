@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexus Store — tecnologia e acessórios para o seu dia a dia.">
+  <title>Nexus Store | Mini Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nexus Store — início">
+      <span class="brand-mark">N</span><span>NEXUS<span class="brand-light">STORE</span></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#vitrine">Produtos</a>
+      <a href="#sobre">Sobre a loja</a>
+    </nav>
+    <a class="cart-shortcut" href="#carrinho"><span aria-hidden="true">▣</span> Carrinho <span id="contador-carrinho" class="cart-count">0</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> TECNOLOGIA PARA IR ALÉM</span>
+        <h1>Seu próximo<br><span class="gradient-text">upgrade</span> começa aqui.</h1>
+        <p>Produtos selecionados para acompanhar suas ideias, sua rotina e tudo o que vem pela frente.</p>
+        <a class="primary-link" href="#vitrine">Explorar produtos <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-label="Ilustração abstrata de tecnologia" role="img">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-device"><span>N</span><i></i></div>
+        <div class="floating-chip chip-top">Nº 01 — TECH</div>
+        <div class="floating-chip chip-bottom">DESIGNED FOR YOUR DAY</div>
+      </div>
+      <div class="hero-index"><span>01</span><span class="index-line"></span><span>06 PRODUTOS</span></div>
+    </section>
+
+    <section class="catalog-section" id="vitrine-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">CURADORIA NEXUS</span><h2>Escolha seu próximo <span class="gradient-text">favorito.</span></h2></div>
+        <p>Uma seleção de tecnologia e acessórios<br>para elevar sua experiência.</p>
+      </div>
+      <div class="catalog-tools">
+        <span id="resultado-produtos">06 PRODUTOS DISPONÍVEIS</span>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="campo-busca" type="search" placeholder="Buscar produto..." aria-label="Buscar produto"></label>
+      </div>
+      <section id="vitrine" class="product-grid" aria-label="Vitrine de produtos"></section>
+    </section>
+
+    <section class="purchase-area" id="carrinho-area">
+      <section id="carrinho" class="cart-panel" aria-labelledby="cart-title">
+        <div class="panel-heading">
+          <div><span class="eyebrow">SUA SELEÇÃO</span><h2 id="cart-title">Carrinho<span class="muted-dot">.</span></h2></div>
+          <span class="cart-label" id="resumo-itens">0 ITENS</span>
+        </div>
+        <div id="lista-carrinho" class="cart-list">
+          <div class="empty-state"><span class="empty-icon">＋</span><strong>Seu carrinho está vazio</strong><p>Adicione algum produto para começar.</p></div>
+        </div>
+        <div class="cart-bottom">
+          <div class="total-line"><span>Total da compra</span><strong id="valor-total">R$ 0,00</strong></div>
+          <button id="btn-finalizar" class="button button-primary button-full" type="button" disabled>Finalizar compra <span aria-hidden="true">→</span></button>
+          <p class="secure-note">⌑ Compra demonstrativa • Seus dados não são enviados</p>
+        </div>
+      </section>
+
+      <section id="checkout" class="checkout-panel hidden" aria-labelledby="checkout-title">
+        <div class="panel-heading">
+          <div><span class="eyebrow">QUASE LÁ</span><h2 id="checkout-title">Entrega<span class="muted-dot">.</span></h2></div>
+          <button id="btn-voltar" class="text-button" type="button">← Voltar ao carrinho</button>
+        </div>
+        <div class="checkout-total"><span>Total do pedido</span><strong id="checkout-total">R$ 0,00</strong></div>
+        <form id="form-checkout" novalidate>
+          <div class="form-section-title">ENDEREÇO DE ENTREGA</div>
+          <div class="cep-row">
+            <div class="field grow"><label for="input-cep">CEP</label><input id="input-cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" required></div>
+            <button id="btn-buscar-cep" class="button button-secondary cep-button" type="button">Buscar CEP</button>
+          </div>
+          <p id="mensagem-cep" class="form-message" role="status" aria-live="polite"></p>
+          <div class="field"><label for="input-rua">Logradouro / Rua</label><input id="input-rua" name="rua" autocomplete="street-address" placeholder="Rua ou avenida" required></div>
+          <div class="form-row">
+            <div class="field"><label for="input-bairro">Bairro</label><input id="input-bairro" name="bairro" placeholder="Bairro" required></div>
+            <div class="field"><label for="input-numero">Número</label><input id="input-numero" name="numero" inputmode="numeric" placeholder="Nº" required></div>
+          </div>
+          <div class="field"><label for="input-cidade">Cidade / UF</label><input id="input-cidade" name="cidade" placeholder="Cidade - UF" required></div>
+          <button class="button button-primary button-full confirm-button" type="submit">Confirmar pedido <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+    </section>
+
+    <section id="sobre" class="about-strip">
+      <span class="about-symbol">N.</span>
+      <div><span class="eyebrow">SOBRE A NEXUS STORE</span><h2>Menos complicação.<br>Mais possibilidades.</h2></div>
+      <p>A Nexus Store é um marketplace fictício criado como projeto acadêmico. Aqui, tecnologia, praticidade e uma experiência de compra simples se encontram.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span>NEXUS<span class="brand-light">STORE</span></span></a>
+    <span>Projeto Final Integrador • Mini Marketplace Web</span>
+    <span>© 2026 Nexus Store</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="pedido-sucesso" class="success-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="success-title">
+    <div class="success-card">
+      <div class="success-check">✓</div>
+      <span class="eyebrow">PEDIDO CONFIRMADO</span>
+      <h2 id="success-title">Tudo certo<span class="gradient-text"> por aqui.</span></h2>
+      <p id="mensagem-sucesso"></p>
+      <button id="btn-continuar" class="button button-primary button-full" type="button">Continuar navegando</button>
+    </div>
+  </div>
+</body>
+</html>
